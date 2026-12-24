@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIVEGO — Каршеринг</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0b0e11;
+            --bg-card: #13171c;
+            --bg-input: #191e24;
+            --accent: #ccff33;
+            --accent-hover: #b8e62e;
+            --text-main: #ffffff;
+            --text-muted: #8b949e;
+            --text-dark: #0b0e11;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --container-width: 1140px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 500;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent);
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .section-tag {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: block;
+            font-weight: 600;
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            color: var(--accent);
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: 0.02em;
+        }
+
+        .logo span {
+            font-family: 'Inter', sans-serif;
+            font-size: 7px;
+            letter-spacing: 0.25em;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .header-btn {
+            background-color: #1c2127;
+            color: var(--text-main);
+            font-size: 12px;
+            padding: 11px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .header-btn:hover {
+            background-color: #262c34;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 80px 0 60px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent);
+            display: block;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 420px;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .hero-meta {
+            margin-top: 16px;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        /* Фоновое свечение за картинкой */
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -60px;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(204, 255, 51, 0.14) 0%, rgba(204, 255, 51, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 360px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #10151b;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.05) brightness(0.95);
+        }
+
+        /* --- SEARCH BAR --- */
+        .search-section {
+            margin-top: -30px;
+            position: relative;
+            z-index: 5;
+            margin-bottom: 90px;
+        }
+
+        .search-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-card h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .search-card p {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 0.8fr auto;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 9px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            padding-left: 4px;
+        }
+
+        .input-group input {
+            background-color: var(--bg-input);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 13px 16px;
+            color: var(--text-main);
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent);
+        }
+
+        .search-form .btn {
+            height: 44px;
+            padding: 0 28px;
+            white-space: nowrap;
+        }
+
+        /* --- CARS SECTION --- */
+        .cars-section {
+            padding-bottom: 100px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 36px;
+        }
+
+        .section-header h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .view-all {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .car-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .car-card:hover {
+            border-color: rgba(204, 255, 51, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .car-img-box {
+            height: 170px;
+            background-color: #161b21;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Декоративный круг на фоне машины */
+        .car-img-box::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: rgba(204, 255, 51, 0.1);
+            border-radius: 50%;
+            right: 30px;
+            top: 20px;
+            z-index: 1;
+        }
+
+        .car-photo {
+            width: 90%;
+            height: 90%;
+            object-fit: cover;
+            border-radius: 10px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 12px 16px rgba(0,0,0,0.55));
+            transition: transform 0.3s ease;
+        }
+
+        .car-card:hover .car-photo {
+            transform: scale(1.04);
+        }
+
+        .car-tags {
+            font-size: 9px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .car-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 19px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .car-specs {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .car-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .car-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .car-price {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .btn-small {
+            padding: 9px 20px;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .features-section h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .features-subtitle {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 170px;
+        }
+
+        .feature-card h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .feature-line {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.15);
+            margin-top: 24px;
+        }
+
+        /* --- HOW IT WORKS --- */
+        .how-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .how-section h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .how-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px 24px 20px;
+        }
+
+        .how-num {
+            font-family: 'Unbounded', sans-serif;
+            color: var(--accent);
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .how-card h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .how-card p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* --- CTA BANNER --- */
+        .cta-section {
+            padding: 20px 0 70px;
+        }
+
+        .cta-banner {
+            background-color: var(--accent);
+            color: var(--text-dark);
+            border-radius: 20px;
+            padding: 40px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cta-banner h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .cta-banner p {
+            font-size: 13px;
+            color: rgba(11, 14, 17, 0.75);
+            font-weight: 500;
+        }
+
+        .btn-dark {
+            background-color: var(--text-dark);
+            color: var(--text-main);
+            padding: 15px 26px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .btn-dark:hover {
+            background-color: #1c2229;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 36px 0 50px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 960px) {
+            .hero-grid, .cars-grid, .features-grid, .how-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .cta-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+            }
+            .footer-inner {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                DRIVEGO
+                <span>CARSHARING</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#cars">Автомобили</a>
+                <a href="#how">Как это работает</a>
+                <a href="#features">Преимущества</a>
+                <a href="#support">Поддержка</a>
+            </nav>
+            <a href="#" class="header-btn">Личный кабинет</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="section-tag">МОБИЛЬНОСТЬ БЕЗ ЛИШНИХ ШАГОВ</span>
+                <h1>
+                    ТВОЙ ГОРОД.<br>
+                    <span class="accent">ТВОИ ПРАВИЛА.</span>
+                    ТВОЯ МАШИНА.
+                </h1>
+                <p class="hero-desc">
+                    Выбирай автомобиль рядом, открывай его в приложении и отправляйся по своим делам. Без очередей и лишних формальностей.
+                </p>
+                <button class="btn">Выбрать автомобиль</button>
+                <div class="hero-meta">
+                    <span>Понятные тарифы</span>
+                    <span>Поддержка 24/7</span>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-image">
+                    <!-- Изображение электромобиля в ночном городе -->
+                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80" alt="Электромобиль в городе">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-card">
+                <h3>Найди свою поездку</h3>
+                <p>Пара деталей — и подходящий автомобиль уже найден</p>
+                <form class="search-form" onsubmit="event.preventDefault();">
+                    <div class="input-group">
+                        <label>ГДЕ</label>
+                        <input type="text" value="Франкфурт-на-Майне">
+                    </div>
+                    <div class="input-group">
+                        <label>КОГДА</label>
+                        <input type="text" value="Сегодня, 14:30">
+                    </div>
+                    <div class="input-group">
+                        <label>НА СКОЛЬКО</label>
+                        <input type="text" value="2 часа">
+                    </div>
+                    <button type="submit" class="btn">Показать автомобили</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARS SECTION -->
+    <section id="cars" class="cars-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">ВЫБИРАЙ ПОД СВОЙ МАРШРУТ</span>
+                    <h2>Автомобили рядом</h2>
+                    <p>От компактных городских моделей до просторных электрокаров.</p>
+                </div>
+                <a href="#" class="view-all">Смотреть все →</a>
+            </div>
+
+            <div class="cars-grid">
+                <!-- Car 1: Tesla Model 3 -->
+                <div class="car-card">
+                    <div class="car-img-box">
+                        <img class="car-photo" src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=600&q=80" alt="Tesla Model 3">
+                    </div>
+                    <div class="car-tags">ЭЛЕКТРО • КОМПАКТ</div>
+                    <h4 class="car-title">Tesla Model 3</h4>
+                    <div class="car-specs">Автомат · 5 мест · Запас хода 450 км</div>
+                    <div class="car-divider"></div>
+                    <div class="car-footer">
+                        <span class="car-price">от 100 руб. / мин</span>
+                        <button class="btn btn-small">Выбрать</button>
+                    </div>
+                </div>
+
+                <!-- Car 2: MINI Cooper -->
+                <div class="car-card">
+                    <div class="car-img-box">
+                        <img class="car-photo" src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80" alt="MINI Cooper">
+                    </div>
+                    <div class="car-tags">ЭЛЕКТРО • КОМПАКТ</div>
+                    <h4 class="car-title">MINI Cooper</h4>
+                    <div class="car-specs">Автомат · 4 места · Компактный</div>
+                    <div class="car-divider"></div>
+                    <div class="car-footer">
+                        <span class="car-price">от 70 руб. / мин</span>
+                        <button class="btn btn-small">Выбрать</button>
+                    </div>
+                </div>
+
+                <!-- Car 3: BMW i4 -->
+                <div class="car-card">
+                    <div class="car-img-box">
+                        <img class="car-photo" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80" alt="BMW i4">
+                    </div>
+                    <div class="car-tags">ЭЛЕКТРО • КОМПАКТ</div>
+                    <h4 class="car-title">BMW i4</h4>
+                    <div class="car-specs">Автомат · 5 мест · Премиум</div>
+                    <div class="car-divider"></div>
+                    <div class="car-footer">
+                        <span class="car-price">от 200 руб. / мин</span>
+                        <button class="btn btn-small">Выбрать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <span class="section-tag">ПОЧЕМУ DRIVEGO</span>
+            <h2>Свобода — это просто</h2>
+            <p class="features-subtitle">Всё важное уже продумано: от выбора машины до завершения поездки.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div>
+                        <h4>Без лишних платежей</h4>
+                        <p>Видишь стоимость до начала поездки. Никаких неожиданных доплат в конце.</p>
+                    </div>
+                    <div class="feature-line"></div>
+                </div>
+                <div class="feature-card">
+                    <div>
+                        <h4>Автомобиль рядом</h4>
+                        <p>Находи свободные машины на карте и выбирай удобную точку старта.</p>
+                    </div>
+                    <div class="feature-line"></div>
+                </div>
+                <div class="feature-card">
+                    <div>
+                        <h4>Поддержка на связи</h4>
+                        <p>Если возник вопрос, команда поддержки поможет разобраться в любой ситуации.</p>
+                    </div>
+                    <div class="feature-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="how-section">
+        <div class="container">
+            <span class="section-tag">ТРИ ШАГА ДО ПОЕЗДКИ</span>
+            <h2>Как это работает</h2>
+
+            <div class="how-grid">
+                <div class="how-card">
+                    <div class="how-num">01</div>
+                    <h4>Выбери</h4>
+                    <p>Открой карту и найди автомобиль рядом с собой.</p>
+                    <div class="feature-line"></div>
+                </div>
+                <div class="how-card">
+                    <div class="how-num">02</div>
+                    <h4>Забронируй</h4>
+                    <p>Проверь детали поездки и подтверди бронирование.</p>
+                    <div class="feature-line"></div>
+                </div>
+                <div class="how-card">
+                    <div class="how-num">03</div>
+                    <h4>Отправляйся</h4>
+                    <p>Открой машину через приложение и начни маршрут.</p>
+                    <div class="feature-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-banner">
+                <div>
+                    <h2>Город ждёт. Поехали?</h2>
+                    <p>Найди автомобиль и начни с того места, где ты сейчас.</p>
+                </div>
+                <a href="#" class="btn btn-dark">Открыть DRIVEGO →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-inner">
+            <a href="#" class="logo" style="font-size: 16px;">
+                DRIVEGO
+                <span>CARSHARING</span>
+            </a>
+            <div>© 2026 DRIVEGO. Учебный концепт лендинга.</div>
+            <div class="footer-links">
+                <a href="#">Условия</a>
+                <a href="#">Конфиденциальность</a>
+                <a href="#">Контакты</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
