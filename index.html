@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АвтоСервис «Мастер»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== СЕКЦИЯ 1: HERO ========== -->
+  <section class="hero">
+    <div class="hero__overlay"></div>
+    <header class="header">
+      <div class="container header__inner">
+        <a href="#" class="logo">Авто<span>Сервис</span> «Мастер»</a>
+        <nav class="nav">
+          <a href="#services">Услуги</a>
+          <a href="#advantages">Преимущества</a>
+          <a href="#prices">Цены</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+          <div style="display: flex; align-items: center; gap: 14px;">
+        <a href="tel:+74951234567" class="phone">+7 (495) 123-45-67</a>
+        
+        <div id="userBadge" style="display: none; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); padding: 6px 14px; border-radius: 30px; color: #fff; font-size: 14px;">
+          <span style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block;"></span>
+          <span id="userNameDisplay" style="font-weight: 600;"></span>
+        </div>
+
+        <button class="btn btn--primary" id="openAuthBtn" style="padding: 10px 18px; font-size: 14px;">Войти / Регистрация</button>
+      </div>
+    </header>
+    <div class="container hero__content">
+      <h1 class="hero__title">Ремонт автомобилей<br>быстро и с гарантией</h1>
+      <div class="hero__features">
+        <p>Диагностика бесплатно • Гарантия до 2 лет • Опыт работы 15 лет</p>
+      </div>
+      <div class="hero__action">
+        <a href="#form" class="btn btn--primary">Записаться онлайн</a>
+        <p class="hero__micro">Ответим за 15 минут • Работаем без выходных</p>
+      </div>
+      <div class="hero__rating">⭐ 4.9 из 5 по 1240 отзывам</div>
+    </div>
+  </section>
+
+  <!-- ========== СЕКЦИЯ 2: УСЛУГИ ========== -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="title">Наши услуги</h2>
+      <p class="subtitle">Полный спектр работ - от диагностики до капитального ремонта</p>
+      <div class="services__grid">
+        <!-- Карточки (для экономии места оставил только 2, скопируй остальные из предыдущего кода) -->
+        <div class="card">
+          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+          <h3 class="card__title">Компьютерная диагностика</h3>
+          <p class="card__text">Точное определение неисправностей за 30 минут на современном оборудовании</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+          <h3 class="card__title">Ремонт двигателя</h3>
+          <p class="card__text">Капитальный и текущий ремонт двигателей любой сложности с гарантией</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+          <h3 class="card__title">Шиномонтаж</h3>
+          <p class="card__text">Балансировка колёс, правка дисков, сезонное хранение шин</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+          <h3 class="card__title">Замена масла</h3>
+          <p class="card__text">Быстрая замена масла и фильтров с оригинальными расходниками</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+          <h3 class="card__title">Автоэлектрика</h3>
+          <p class="card__text">Ремонт проводки, замена аккумуляторов, генераторов и стартеров</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+          <h3 class="card__title">Кузовной ремонт</h3>
+          <p class="card__text">Покраска, рихтовка и полировка кузова любой сложности</p>
+        </div>
+      </div>
+      <div class="services__action">
+        <a href="#" class="btn btn--primary">Показать все услуги</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== СЕКЦИЯ 3: ПРЕИМУЩЕСТВА ========== -->
+  <section class="advantages" id="advantages">
+    <div class="container">
+      <h2 class="title">Почему выбирают нас</h2>
+      <p class="subtitle">Более 5000 автовладельцев доверили нам свои машины</p>
+      <div class="advantages__grid">
+        <div class="stat">
+          <div class="stat__number">15</div>
+          <p class="stat__text">лет на рынке<br>автосервиса</p>
+        </div>
+        <div class="stat">
+          <div class="stat__number">2</div>
+          <p class="stat__text">года гарантия<br>на все работы</p>
+        </div>
+        <div class="stat">
+          <div class="stat__number">24/7</div>
+          <p class="stat__text">работаем без<br>выходных</p>
+        </div>
+        <div class="stat">
+          <div class="stat__number">5000+</div>
+          <p class="stat__text">довольных<br>клиентов</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== СЕКЦИЯ 4: ЦЕНЫ ========== -->
+  <section class="prices" id="prices">
+    <div class="container">
+      <h2 class="title">Популярные услуги и цены</h2>
+      <p class="subtitle">Честные цены без скрытых доплат</p>
+      
+      <div class="price-table-wrapper">
+        <table class="price-table">
+          <tbody>
+            <tr><td>Компьютерная диагностика</td><td>от 800 ₽</td></tr>
+            <tr><td>Замена масла и фильтров</td><td>от 1 500 ₽</td></tr>
+            <tr><td>Шиномонтаж (4 колеса)</td><td>от 2 000 ₽</td></tr>
+            <tr><td>Замена тормозных колодок</td><td>от 2 500 ₽</td></tr>
+            <tr><td>Ремонт двигателя</td><td>от 15 000 ₽</td></tr>
+            <tr><td>Кузовной ремонт (1 элемент)</td><td>от 8 000 ₽</td></tr>
+            <tr><td>Замена ремня ГРМ</td><td>от 6 000 ₽</td></tr>
+            <tr><td>Развал-схождение</td><td>от 1 800 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="price-note">* Точная стоимость определяется после диагностики. Итоговую цену согласовываем с вами до начала работ.</p>
+      <div class="text-center">
+        <a href="#form" class="btn btn--primary">Получить полный прайс-лист</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== СЕКЦИЯ 5: ГАЛЕРЕЯ ========== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <h2 class="title">Наши работы</h2>
+      <p class="subtitle">Более 1000 отремонтированных автомобилей за последний год</p>
+      
+      <div class="gallery__grid">
+        <!-- Картинки с Unsplash -->
+        <div class="gallery__item">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Ремонт двигателя">
+          <div class="gallery__caption">Капитальный ремонт двигателя BMW X5</div>
+        </div>
+        <div class="gallery__item">
+          <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=600&q=80" alt="Покраска бампера">
+          <div class="gallery__caption">Покраска бампера Mercedes E-Class</div>
+        </div>
+        <div class="gallery__item">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80" alt="Замена ГРМ">
+          <div class="gallery__caption">Замена ГРМ на Volkswagen Passat</div>
+        </div>
+        <div class="gallery__item">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80" alt="Диагностика">
+          <div class="gallery__caption">Компьютерная диагностика Toyota Camry</div>
+        </div>
+        <div class="gallery__item">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80" alt="Кузовной ремонт">
+          <div class="gallery__caption">Кузовной ремонт после ДТП Kia Rio</div>
+        </div>
+        <div class="gallery__item">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80" alt="Шиномонтаж">
+          <div class="gallery__caption">Шиномонтаж и балансировка Audi A6</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== СЕКЦИЯ 6: ОТЗЫВЫ ========== -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <h2 class="title">Отзывы наших клиентов</h2>
+      <p class="subtitle">Средняя оценка — 4.9 из 5 на основе 1240 отзывов</p>
+      
+      <div class="reviews__grid">
+        <div class="review">
+          <div class="review__header">
+            <div class="review__avatar">АП</div>
+            <div>
+              <div class="review__name">Александр Петров</div>
+              <div class="review__car">Toyota Camry, 2018</div>
+            </div>
+          </div>
+          <div class="review__stars">⭐⭐⭐⭐⭐</div>
+          <p class="review__text">Обратился с проблемой двигателя — троил и глох на холостых. Диагностику сделали бесплатно, нашли причину за 20 минут. Ремонт обошёлся дешевле, чем я ожидал.</p>
+        </div>
+        <div class="review">
+          <div class="review__header">
+            <div class="review__avatar">ЕС</div>
+            <div>
+              <div class="review__name">Елена Смирнова</div>
+              <div class="review__car">Hyundai Solaris, 2020</div>
+            </div>
+          </div>
+          <div class="review__stars">⭐⭐⭐⭐⭐</div>
+          <p class="review__text">Отличный сервис! Записалась онлайн, приехала в удобное время — не пришлось ждать. Заменили масло и фильтры за 40 минут. Мастера вежливые, всё объяснили.</p>
+        </div>
+        <div class="review">
+          <div class="review__header">
+            <div class="review__avatar">ДК</div>
+            <div>
+              <div class="review__name">Дмитрий Кузнецов</div>
+              <div class="review__car">Kia Sportage, 2019</div>
+            </div>
+          </div>
+          <div class="review__stars">⭐⭐⭐⭐⭐</div>
+          <p class="review__text">После ДТП восстанавливали бампер и крыло. Сделали за 3 дня, цвет идеально попал в тон. Цену назвали сразу и не меняли. Спасибо мастерам за качество!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== СЕКЦИЯ 7: FAQ ========== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2 class="title">Частые вопросы</h2>
+      <p class="subtitle">Ответы на самые популярные вопросы клиентов</p>
+      
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary>Сколько стоит диагностика?</summary>
+          <p>Компьютерная диагностика — от 800 ₽. При записи через сайт — бесплатно.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Как быстро вы ремонтируете?</summary>
+          <p>Простые работы (замена масла, шиномонтаж) — от 30 минут. Кузовной ремонт — от 2 до 7 дней в зависимости от сложности.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Даёте ли вы гарантию?</summary>
+          <p>Да, на все работы предоставляем гарантию до 2 лет. На запчасти действует гарантия производителя.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Можно ли приехать со своими запчастями?</summary>
+          <p>Да, мы устанавливаем запчасти клиента. Но в этом случае гарантия распространяется только на работы, а не на детали.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== СЕКЦИЯ 8: ФОРМА ЗАПИСИ ========== -->
+  <section class="form-section" id="form">
+    <div class="container form-section__content">
+      <h2 class="title title--light">Запишитесь на ремонт</h2>
+      <p class="subtitle subtitle--light">Оставьте заявку — перезвоним в течение 15 минут и подберём удобное время</p>
+      
+      <form class="form" id="bookingForm" novalidate>
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+        <select name="service" required>
+          <option value="">Выберите услугу</option>
+          <option>Диагностика</option>
+          <option>Ремонт двигателя</option>
+          <option>Шиномонтаж</option>
+          <option>Замена масла</option>
+          <option>Кузовной ремонт</option>
+          <option>Другое</option>
+        </select>
+        <button type="submit" class="btn btn--primary">Отправить заявку</button>
+      </form>
+      
+      <p class="form__privacy">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</p>
+    </div>
+  </section>
+
+  <!-- ========== СЕКЦИЯ 9: ФУТЕР ========== -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h3>Адрес</h3>
+          <p>г. Сыктывкар, ул. Катаева, 19</p>
+        </div>
+        <div class="footer__col">
+          <h3>Телефон</h3>
+          <p><a href="tel:+74951234567">+7 (495) 123-45-67</a><br><a href="tel:+79251234567">+7 (925) 123-45-67</a></p>
+        </div>
+        <div class="footer__col">
+          <h3>Режим работы</h3>
+          <p>Пн–Вс: с 9:00 до 21:00<br>Без выходных и праздников</p>
+        </div>
+        <div class="footer__col">
+          <h3>Email</h3>
+          <p><a href="mailto:info@avtoservice-master.ru">info@avtoservice-master.ru</a></p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 АвтоСервис «Мастер». Все права защищены.</p>
+        <p class="footer__disclaimer">Информация на сайте не является публичной офертой. Точная стоимость услуг определяется после диагностики автомобиля.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__window">
+      <button class="modal__close" data-close>×</button>
+      <h2>Спасибо за заявку!</h2>
+      <p>Мы получили ваше сообщение и перезвоним в течение 15 минут.</p>
+      <button class="btn btn--primary" data-close>Отлично, жду звонка</button>
+    </div>
+  </div>
+
+   <script src="script.js"></script>
+
+    <!-- Модальное окно Входа / Регистрации -->
+<div class="modal" id="authModal" aria-hidden="true">
+  <div class="modal__overlay" id="closeAuthOverlay"></div>
+  <div class="modal__window">
+    <button class="modal__close" id="closeAuthBtn">×</button>
+    <h2 id="authTitle">Вход в кабинет</h2>
+    <form class="form" id="authForm">
+      <input type="text" id="authName" placeholder="Ваше имя (для регистрации)" style="color: #111 !important;">
+      <input type="email" id="authEmail" placeholder="Email" required style="color: #111 !important;">
+      <input type="password" id="authPassword" placeholder="Пароль (минимум 6 символов)" required style="color: #111 !important;">
+      <button type="submit" class="btn btn--primary" id="authSubmitBtn">Войти</button>
+    </form>
+    <p style="margin-top:15px; cursor:pointer; text-decoration:underline;" id="toggleAuthMode">
+      Нет аккаунта? Зарегистрироваться
+    </p>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://wgrfctqajnalhiqhmnqb.supabase.co';
+  // ВСТАВЬТЕ СЮДА ВАШ КЛЮЧ (anon / publishable):
+  const SUPABASE_KEY = 'sb_publishable_DTeZMk7BdcwNb1GbuREnjw_spH096JY';
+
+  const authModal = document.getElementById('authModal');
+  const openAuthBtn = document.getElementById('openAuthBtn');
+  const toggleAuthMode = document.getElementById('toggleAuthMode');
+  const authForm = document.getElementById('authForm');
+  const userBadge = document.getElementById('userBadge');
+
+  let isRegisterMode = false;
+  let sessionData = JSON.parse(localStorage.getItem('sb_session') || 'null');
+
+  // 1. Открытие и закрытие модального окна
+  function openModal() {
+    authModal.style.cssText = 'display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; z-index: 9999 !important;';
+    authModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeModal() {
+    authModal.style.cssText = 'display: none !important;';
+    authModal.setAttribute('aria-hidden', 'true');
+  }
+
+  if (openAuthBtn) {
+    openAuthBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (sessionData) {
+        localStorage.removeItem('sb_session');
+        location.reload();
+      } else {
+        openModal();
+      }
+    });
+  }
+
+  document.getElementById('closeAuthBtn').onclick = closeModal;
+  document.getElementById('closeAuthOverlay').onclick = closeModal;
+
+  toggleAuthMode.onclick = () => {
+    isRegisterMode = !isRegisterMode;
+    document.getElementById('authTitle').textContent = isRegisterMode ? 'Регистрация' : 'Вход в кабинет';
+    document.getElementById('authSubmitBtn').textContent = isRegisterMode ? 'Зарегистрироваться' : 'Войти';
+    toggleAuthMode.textContent = isRegisterMode ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться';
+  };
+
+   // Отображение вошедшего пользователя в шапке и автозаполнение формы
+  function updateUI() {
+    const userNameDisplay = document.getElementById('userNameDisplay');
+    
+    if (sessionData && sessionData.user) {
+      const userName = (sessionData.user.user_metadata && sessionData.user.user_metadata.full_name) 
+        || sessionData.user.email.split('@')[0];
+
+      openAuthBtn.textContent = 'Выйти';
+      openAuthBtn.style.background = 'transparent';
+      openAuthBtn.style.border = '1px solid rgba(255,255,255,0.4)';
+
+      userBadge.style.display = 'flex';
+      userNameDisplay.textContent = userName;
+
+      const bookingNameInput = document.querySelector('#bookingForm [name="name"]');
+      if (bookingNameInput && !bookingNameInput.value) {
+        bookingNameInput.value = userName;
+      }
+    }
+  }
+  updateUI();
+
+  // 2. Регистрация и Вход напрямую через REST API Supabase
+  authForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value;
+    const fullName = document.getElementById('authName').value.trim();
+
+    const endpoint = isRegisterMode ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password';
+    const payload = isRegisterMode
+      ? { email, password, data: { full_name: fullName || 'Клиент' } }
+      : { email, password };
+
+    try {
+      const res = await fetch(SUPABASE_URL + endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        return alert('Ошибка: ' + (data.msg || data.error_description || JSON.stringify(data)));
+      }
+
+      sessionData = data;
+      localStorage.setItem('sb_session', JSON.stringify(data));
+      alert(isRegisterMode ? 'Регистрация успешна! Вы вошли в систему.' : 'Вы успешно вошли!');
+      closeModal();
+      updateUI();
+    } catch (err) {
+      alert('Ошибка соединения с базой: ' + err.message);
+    }
+  });
+
+  // 3. Отправка заявки на ремонт в таблицу bookings
+  const bookingForm = document.getElementById('bookingForm');
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', async () => {
+      const nameValue = bookingForm.querySelector('[name="name"]').value.trim();
+      const phoneValue = bookingForm.querySelector('[name="phone"]').value.trim();
+      const serviceValue = bookingForm.querySelector('[name="service"]').value;
+
+      if (!nameValue || !phoneValue || !serviceValue) return;
+
+      const token = sessionData && sessionData.access_token ? sessionData.access_token : SUPABASE_KEY;
+      const userId = sessionData && sessionData.user ? sessionData.user.id : null;
+
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/bookings', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + token,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            name: nameValue,
+            phone: phoneValue,
+            service: serviceValue,
+            consent: true,
+            user_id: userId
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          alert('Ошибка сохранения заявки: ' + errText);
+        }
+      } catch (err) {
+        alert('Ошибка сети при отправке заявки: ' + err.message);
+      }
+    }, true);
+  }
+</script>
+</body>
+</html>
